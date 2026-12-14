@@ -1,0 +1,74 @@
+<%- include("partials/header.ejs") %>
+
+    <div class="main-hero" >
+        <div class="hero-title">
+            <h1 >Welcome to My Blog! 🙂</h1>
+            <h2>Share your thoughts, ideas and stories here.</h2>
+        </div>
+        <div class="hero-image">
+            <img src="images/hero-image.png"  alt="illustrate image">
+        </div>
+    </div>
+
+    <div class="latest-posts-text-container" id="latest-posts">
+        <h2>Latest Posts</h2>
+    </div>
+        
+    <section class="latest-posts">
+     <% if (posts.length > 0) { %>
+
+      
+        <div class="post-grid"> 
+        <% posts.forEach((details) => { %>       
+            <div class="post-card">
+                <div class="post-card-img">
+                        
+                    <img src="<%= details.image %>">
+                
+                </div>    
+            
+            
+                <div class="post-details">
+                    <a class="post-title-link" href="/post/<%=details.id  %>"><h3><%= details.title %></h3></a>
+                    <div class="post-meta">
+                        <span><i class="fa-solid fa-user"></i><%= details.author %> </span>
+                        <time datetime=""><i class="fa-solid fa-calendar"></i> <%= details.date %></time>
+                    </div>
+                    
+                    
+                    <p> <%= details.content %> </p>
+                
+
+                    <div class="post-actions">   
+                        <a href="/edit/<%= details.id %>" ><button class="edit-button"> <i class="fa-solid fa-pen-to-square"></i> Edit</button></a>
+                      <form action="/delete" method="post" onsubmit="return confirm('Do you want to continue?')">
+
+                        <input for="id" type="hidden" name="id" value="<%= details.id %>" >  
+                        <button class="delete-button" value="submit"> <i class="fa-solid fa-trash"></i> Delete</button>
+                      </form>  
+                    </div>
+                
+                </div>            
+            </div>
+       
+            
+        <%  }); %>
+        </div> 
+      <%  }else{ %>
+       <div class="empty-space">
+         <i class="fa-regular fa-file-lines"></i>   
+         <h1>No Posts Yet</h1>
+         <p>Be the first to share your thoughts and ideas.</p>
+         <div class="main-button">
+            <a href="/create"><button> <i class="fa-solid fa-plus"></i>Create New Post</button></a>
+         </div>
+       </div> 
+        
+      <% } %> 
+
+    </section>
+      
+
+
+
+<%- include("partials/footer.ejs") %>

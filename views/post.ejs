@@ -1,0 +1,34 @@
+<%- include("partials/header.ejs") %>
+<div class="back-link-box">
+<a href="/" class="back-link"> <i class="fa-solid fa-circle-left"></i> Back to blogs</a>
+</div>
+
+<section class="blog-section">
+
+    <div class="blogs"> 
+        <h1><%= selectedPost.title  %></h1>
+        <div class="blog-meta">    
+        <span><i class="fa-solid fa-user"></i>  <%= selectedPost.author %> </span>
+        <time datetime=""><i class="fa-solid fa-calendar"></i>  <%= selectedPost.date %></time>
+        </div>
+
+        <div class="blog-image">
+            <img src="<%= selectedPost.image %>" alt="blog image">
+        </div>
+
+        <div class="blog-para">
+            <p><%= selectedPost.content %></p>
+        </div>
+        
+        <div class="post-actions-blogs">   
+                <a href="/edit/<%= selectedPost.id %>" ><button class="edit-button-blog"> <i class="fa-solid fa-pen-to-square"></i> Edit</button></a>
+                <form action="/delete" method="post" onsubmit="return confirm('Do you wish to continue?')">
+                    <input for="id" type="hidden" name="id" value="<%= selectedPost.id %>" > 
+                    <button class="delete-button-blog" type="submit"> <i class="fa-solid fa-trash"></i> Delete</button>
+                </form>  
+        </div>
+    </div>
+
+</section>
+
+<%- include("partials/footer.ejs") %>

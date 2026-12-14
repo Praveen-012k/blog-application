@@ -1,0 +1,44 @@
+<%- include("partials/header.ejs") %>
+
+<section class="create-section">
+    <div class="create-form">
+        <div class="create-head">
+            <i class="fa-regular fa-pen-to-square"></i>
+
+            <h1>Create a New Post</h1>
+
+            <p>Share your thoughts, ideas and stories here.</p>
+        </div>
+
+        <div>
+            <form action="/submit" method="POST">
+                <div class="form-group">
+
+                    <label for="title" > Title</label>
+                    <input type="text" required id="title" name="title" placeholder="Enter Post Title">
+
+                </div>
+                   
+                <div class="form-group">
+                    <label for="author"> Author</label>
+                    <input type="text" required id="author" name="author" placeholder="Enter Authour Name">
+                </div>
+
+                <div class="form-group">
+
+                    <label for="image"> Image url</label>
+                    <input type="url" required id="image" name="image" placeholder="Paste Your Image url">                
+
+                </div>
+
+                <div class="form-group">
+                    <label for="content" > Content</label>
+                    <textarea id="content" required rows="6" name="content" placeholder="Write Your Post Content Here"></textarea>
+                </div>
+                <button type="submit" value="submit" class="publish-button"><i class="fa-solid fa-paper-plane"></i>Publish Post</button>               
+            </form>
+        </div>
+    </div>
+</section>
+
+<%- include("partials/footer.ejs") %>         
